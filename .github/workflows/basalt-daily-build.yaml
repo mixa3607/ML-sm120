@@ -11,8 +11,6 @@ on:
         description: "Rebuild even if the image is already published"
         type: boolean
         default: false
-  schedule:
-    - cron: "0 15 * * *"
 
 permissions:
   contents: read

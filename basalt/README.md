@@ -1,5 +1,12 @@
 # Basalt SM120
 
+> [!NOTE]
+> Basalt SM120 builds are currently **paused**. Scheduled GitHub Actions builds
+> are disabled. The existing build scripts target upstream releases up to
+> `v0.5.7`; upstream `v0.6.0`+ requires `-DBASALT_MODELS` and later `main`
+> commits move Python dependencies from `requirements.txt` to
+> `pyproject.toml`/`uv.lock`.
+
 [Basalt](https://github.com/jesdga95/basalt), a local MoE inference engine with
 OpenAI and Anthropic APIs, built explicitly for NVIDIA `sm_120` on Linux x86-64.
 The host needs an AVX2 CPU, a compatible NVIDIA driver for the selected CUDA
@@ -87,12 +94,15 @@ performance require a separate real-hardware test.
 
 ## CI and tests
 
-[`basalt-daily-build.yaml`](../.github/workflows/basalt-daily-build.yaml) resolves
-the latest upstream release once, or accepts `basalt_tag`, and builds CUDA 13.4.3.
-It uses the existing registry-login action (Docker Hub with credentials, otherwise
-GHCR). `BUILD_REF` pins checkout to the triggering SHA by default; the repository
-variable `BUILD_REF` can override it, but must point to a ref containing `basalt/`.
-A tagged checkout enables release tags, like the neighboring builds.
+[`basalt-daily-build.yaml`](../.github/workflows/basalt-daily-build.yaml) is
+currently **paused** (the daily schedule is removed and the workflow is disabled
+in GitHub Actions; `workflow_dispatch` remains in the file for reference).
+When enabled, it resolves the latest upstream release once, or accepts
+`basalt_tag`, and builds CUDA 13.4.3. It uses the existing registry-login action
+(Docker Hub with credentials, otherwise GHCR). `BUILD_REF` pins checkout to the
+triggering SHA by default; the repository variable `BUILD_REF` can override it,
+but must point to a ref containing `basalt/`. A tagged checkout enables release
+tags, like the neighboring builds.
 
 Build-script tests (no Docker daemon or GPU required), from the repository root:
 
